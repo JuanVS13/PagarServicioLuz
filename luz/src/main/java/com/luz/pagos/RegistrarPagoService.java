@@ -2,6 +2,9 @@ package com.luz.pagos;
 
 import java.math.BigDecimal;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class RegistrarPagoService {
 
 	private final PagoRepository pagoRepository;
@@ -17,7 +20,7 @@ public class RegistrarPagoService {
 		this.validadorLuhn = validadorLuhn;
 	}
 
-	public void registrar(Long adeudoId, String numeroTarjeta, BigDecimal importe, String idempotencyKey) {
+	public Pago registrar(Long adeudoId, String numeroTarjeta, BigDecimal importe, String idempotencyKey) {
 		if (pagoRepository.existsByAdeudoId(adeudoId)) {
 			throw new PagoDuplicadoException(adeudoId);
 		}
@@ -36,6 +39,6 @@ public class RegistrarPagoService {
 		pago.setTarjetaUltimos4(tarjetaUltimos4);
 		pago.setFolio(folio);
 		pago.setEstado(Pago.Estado.APROBADO);
-		pagoRepository.save(pago);
+		return pagoRepository.save(pago);
 	}
 }

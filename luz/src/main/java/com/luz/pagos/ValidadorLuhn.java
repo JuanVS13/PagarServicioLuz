@@ -1,5 +1,8 @@
 package com.luz.pagos;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class ValidadorLuhn {
 
 	public boolean esValido(String numeroTarjeta) {
