@@ -18,6 +18,10 @@ public class RegistrarPagoService {
 	}
 
 	public void registrar(Long adeudoId, String numeroTarjeta, BigDecimal importe, String idempotencyKey) {
+		if (pagoRepository.existsByAdeudoId(adeudoId)) {
+			throw new PagoDuplicadoException(adeudoId);
+		}
+
 		if (!validadorLuhn.esValido(numeroTarjeta) || numeroTarjeta.length() < 4) {
 			throw new IllegalArgumentException("Número de tarjeta inválido");
 		}

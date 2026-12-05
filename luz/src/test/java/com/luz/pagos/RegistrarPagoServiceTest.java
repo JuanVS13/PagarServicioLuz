@@ -1,6 +1,7 @@
 package com.luz.pagos;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -33,6 +34,24 @@ class RegistrarPagoServiceTest {
 		assertEquals(adeudoId, autorizacion.adeudoId());
 		assertEquals("1111", autorizacion.tarjetaUltimos4());
 		assertEquals(importe, autorizacion.importe());
+	}
+
+	@Test
+	void rechazaUnSegundoPagoParaElMismoAdeudoSinAutorizarloNiGuardarlo() {
+		PasarelaPagoFalsa pasarela = new PasarelaPagoFalsa();
+		RegistrarPagoService servicio = new RegistrarPagoService(
+				pagoRepository,
+				pasarela,
+				new ValidadorLuhn());
+		Long adeudoId = 42L;
+		BigDecimal importe = new BigDecimal("125.50");
+
+		servicio.registrar(adeudoId, "4111111111111111", importe, "clave-123");
+
+		assertThrows(PagoDuplicadoException.class,
+				() -> servicio.registrar(adeudoId, "4111111111111111", importe, "clave-456"));
+		assertEquals(1, pasarela.autorizaciones.size());
+		assertEquals(1, pagoRepository.count());
 	}
 
 	private static class PasarelaPagoFalsa implements PasarelaPago {
