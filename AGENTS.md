@@ -13,3 +13,9 @@
 - Ejecutar `.\luz\mvnw.cmd -f luz\pom.xml verify` antes de terminar.
 - Sin dependencias nuevas en pom.xml sin preguntar.
 - Javadoc en clases y métodos públicos.
+
+# Ramas
+- main es producción; develop es integración.
+- Antes de cambiar código, crea una rama desde develop del tipo que corresponda (feature/, bugfix/, chore/ o refactor/; los hotfix/ salen de main), en minúsculas y con guiones, por ejemplo feature/frontend-pagos.
+- Nunca trabajes directo en main ni en develop.
+- Al terminar, ejecuta `.\luz\mvnw.cmd -f luz\pom.xml verify`, haz commit en la rama y propón un título para el pull request.
