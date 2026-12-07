@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Pagar servicio de Luz</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Luz, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M13.3 2.8 5.7 13h5.1l-.2 8.2L18.3 11h-5.2l.2-8.2Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">luz<span>.</span></span>
+      </a>
+      <span class="header-note"><span class="secure-dot" aria-hidden="true"></span> Pago seguro</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">SERVICIOS EN LÍNEA</p>
+        <h1 id="page-title">Pagar servicio de Luz</h1>
+        <p class="intro-copy">Encuentra tu servicio, revisa tu saldo y realiza tu pago en unos pasos.</p>
+      </section>
+
+      <section class="payment-card" aria-label="Flujo de pago">
+        <div class="section-heading">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div>
+            <h2>Encuentra tu servicio</h2>
+            <p>Escribe el número de servicio para buscar al titular.</p>
+          </div>
+        </div>
+
+        <div class="lookup-layout">
+          <form id="search-form" class="search-form" novalidate>
+            <label for="service-number">Número de Servicio</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="m15.4 15.4 4.1 4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input id="service-number" name="numeroServicio" type="text" inputmode="numeric"
+                     autocomplete="off" maxlength="20" placeholder="Ej. 123456789"
+                     aria-describedby="search-help search-status" aria-controls="client-results">
+            </div>
+            <p id="search-help" class="field-help">Ingresa los dígitos de tu recibo de luz.</p>
+            <p id="search-status" class="status-line" role="status" aria-live="polite"></p>
+          </form>
+
+          <section class="results-panel" aria-labelledby="results-title">
+            <div class="results-heading">
+              <h3 id="results-title">Coincidencias</h3>
+              <span id="results-count" class="results-count" aria-live="polite"></span>
+            </div>
+            <div id="client-results" class="client-results" role="group" aria-label="Clientes encontrados">
+              <p class="results-placeholder">Las coincidencias aparecerán aquí.</p>
+            </div>
+          </section>
+        </div>
+
+        <section id="account-panel" class="account-panel" aria-labelledby="account-title">
+          <div class="section-heading detail-heading">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div>
+              <h2 id="account-title">Detalle de tu servicio</h2>
+              <p>Selecciona un cliente para consultar su consumo y saldo pendiente.</p>
+            </div>
+          </div>
+
+          <div id="account-state" class="account-state" role="status" aria-live="polite">
+            <span class="state-icon" aria-hidden="true">↗</span>
+            <p>Elige una coincidencia para ver el detalle de la cuenta.</p>
+          </div>
+
+          <div id="consumption-content" class="consumption-content" hidden>
+            <div id="consumption-view">
+              <div class="account-summary">
+                <div>
+                  <p class="data-label">TITULAR</p>
+                  <p id="customer-name" class="customer-name"></p>
+                </div>
+                <span id="account-state-badge" class="state-badge"></span>
+              </div>
+
+              <dl class="detail-grid">
+                <div class="detail-item">
+                  <dt>Número de servicio</dt>
+                  <dd id="detail-service-number"></dd>
+                </div>
+                <div class="detail-item">
+                  <dt>Periodo</dt>
+                  <dd id="detail-period"></dd>
+                </div>
+                <div class="detail-item">
+                  <dt>Consumo</dt>
+                  <dd id="detail-kwh"></dd>
+                </div>
+                <div class="detail-item">
+                  <dt>Importe original</dt>
+                  <dd id="detail-original"></dd>
+                </div>
+              </dl>
+
+              <div class="balance-row">
+                <div>
+                  <p class="data-label">SALDO PENDIENTE</p>
+                  <p id="detail-balance" class="balance-amount"></p>
+                </div>
+                <span class="balance-caption">MXN</span>
+              </div>
+
+              <div id="payment-section" class="payment-section" hidden>
+                <div class="section-heading payment-heading">
+                  <span class="step-number" aria-hidden="true">3</span>
+                  <div>
+                    <h2>Realiza tu pago</h2>
+                    <p>El pago se realizará por el saldo pendiente mostrado.</p>
+                  </div>
+                </div>
+                <form id="payment-form" novalidate>
+                  <label for="card-number">Número de tarjeta</label>
+                  <div class="input-wrap card-input-wrap">
+                    <span class="input-icon card-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="5" width="18" height="14" rx="2.2" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M3.5 10h17" stroke="currentColor" stroke-width="1.7"/>
+                      </svg>
+                    </span>
+                    <input id="card-number" name="numeroTarjeta" type="text" inputmode="numeric"
+                           autocomplete="cc-number" placeholder="•••• •••• •••• ••••"
+                           aria-describedby="card-help payment-error" required>
+                  </div>
+                  <p id="card-help" class="field-help">Ingresa los dígitos de tu tarjeta. No solicitamos CVV.</p>
+                  <p id="payment-error" class="feedback-message error-message" role="alert" hidden></p>
+                  <button id="pay-button" class="primary-button" type="submit">
+                    <span id="pay-button-label">Pagar</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <section id="receipt-view" class="receipt-view" aria-labelledby="receipt-title" hidden>
+              <div class="receipt-success-icon" aria-hidden="true">✓</div>
+              <p class="eyebrow">PAGO REALIZADO</p>
+              <h2 id="receipt-title">¡Pago exitoso!</h2>
+              <p class="receipt-copy">Tu pago se registró correctamente. Guarda los datos de tu recibo.</p>
+              <dl class="receipt-details">
+                <div><dt>Folio</dt><dd id="receipt-folio"></dd></div>
+                <div><dt>Adeudo</dt><dd id="receipt-debt"></dd></div>
+                <div><dt>Tarjeta terminación</dt><dd id="receipt-card"></dd></div>
+                <div><dt>Importe</dt><dd id="receipt-amount"></dd></div>
+                <div><dt>Estado</dt><dd id="receipt-status"></dd></div>
+              </dl>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <p class="privacy-note">
+        <span aria-hidden="true">●</span>
+        Tu número de tarjeta se usa únicamente para procesar este pago. No guardamos los datos de tu tarjeta.
+      </p>
+    </main>
+    <footer class="site-footer">Atención disponible para ayudarte con tu servicio.</footer>
+  </div>
+</body>
+</html>
