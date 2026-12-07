@@ -216,11 +216,13 @@ Prefijo `/api`; JSON UTF-8. Respuesta de error común: `{ "code": "...", "messag
 | Método y ruta | Función | Resultado principal |
 |---|---|---|
 | `GET /api/clientes?numeroServicio={prefijo}&limit=10` | Buscar clientes activos por prefijo; mínimo un dígito, máximo 10 resultados | `200` con lista `id`, `numeroServicio` parcialmente oculto y `nombre`; `400` entrada inválida |
-| `GET /api/clientes/{clienteId}/consumo-vigente` | Obtener consumo y adeudo vigentes del cliente | `200`; `404` cliente/consumo no encontrado; `409` sin adeudo cobrable si aplica |
+| `GET /api/clientes/{clienteId}/consumo-vigente` | Obtener el consumo más reciente y su adeudo asociado | `200` con `consumoId`, `clienteId`, `periodoInicio`, `periodoFin`, `kwh`, `importe`, `adeudoId`, `importeOriginal`, `saldoPendiente` y `estado`; `404` si falta el consumo o su adeudo |
 | `POST /api/pagos` | Simular pago total del adeudo | Requiere `Idempotency-Key`; body: `adeudoId`, `numeroTarjeta`; `201` pago inicial o `200` repetición |
 | `GET /api/pagos/{folio}` | Recuperar recibo | `200` recibo; `404` folio inexistente |
 
 Para `POST /api/pagos`: `400` por formato/Luhn o campos inválidos, `404` por adeudo inexistente, `409` por adeudo liquidado o clave usada con otra operación, y `500` genérico sin información sensible ante error inesperado. Definir formato/longitud de `Idempotency-Key`, límites de texto y política de retención antes de implementar. El límite de búsqueda se valida en servidor y nunca permite superar 10.
+
+La consulta de consumo devuelve el estado del adeudo asociado, incluso si está `LIQUIDADO`; un consumo sin adeudo asociado produce `404`. La selección se basa en el fin del período, con desempate por inicio del período e identificador.
 
 ## 9. Estrategia de pruebas con TDD
 
